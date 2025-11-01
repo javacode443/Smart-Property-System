@@ -1,0 +1,65 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">投票标题</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.toupiaobiaoti==true}}"  placeholder="投票标题" model:value="{{toupiaobiaoti}}" />
+    </view>
+
+    <com-edit></com-edit>
+<view class="item-box">
+    <view class="item-label" >投票数</view>
+    <picker   class="down-item-picker"   disabled="true"   bindchange="toupiaoshuChange" value="{{toupiaoshuIndex}}"  range="{{toupiaoshuList}}">
+                <view class="down-item-picker-text">
+                    {{toupiaoshuIndex||toupiaoshuIndex==0?toupiaoshuList[toupiaoshuIndex]:"请选择投票数"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box"  >
+        <view class="item-label">开始时间</view>
+        <view class="down-item-picker"  bindtap="onkaishishijianTap">
+            <view class="down-item-picker-text">         {{kaishishijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showkaishishijian}}" bind:dateHandler="kaishishijianTap"></com-date>
+    <view class="item-box"  >
+        <view class="item-label">结束时间</view>
+        <view class="down-item-picker"  bindtap="onjieshushijianTap">
+            <view class="down-item-picker-text">         {{jieshushijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showjieshushijian}}" bind:dateHandler="jieshushijianTap"></com-date>
+<view class="item-box"    bindtap="uploadtupian">
+    <view   class="item-label">图片</view>
+    <image  src="{{tupianPath?tupianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+<view class="item-box">
+    <view class="item-label" >状态</view>
+    <picker   class="down-item-picker"   disabled="true"   bindchange="zhuangtaiChange" value="{{zhuangtaiIndex}}"  range="{{zhuangtaiList}}">
+                <view class="down-item-picker-text">
+                    {{zhuangtaiIndex||zhuangtaiIndex==0?zhuangtaiList[zhuangtaiIndex]:"请选择状态"}}
+                </view>
+    </picker>
+</view>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

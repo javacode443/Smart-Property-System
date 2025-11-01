@@ -1,0 +1,68 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">报修标题</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.baoxiubiaoti==true}}"  placeholder="报修标题" model:value="{{baoxiubiaoti}}" />
+    </view>
+
+    <view class="item-box"  >
+        <view class="item-label">报修时间</view>
+        <view class="down-item-picker"  bindtap="onbaoxiushijianTap">
+            <view class="down-item-picker-text">         {{baoxiushijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showbaoxiushijian}}" bind:dateHandler="baoxiushijianTap"></com-date>
+    <view class="item-box"  >
+        <view class="item-label">维修时间</view>
+        <view class="down-item-picker"  bindtap="onweixiushijianTap">
+            <view class="down-item-picker-text">         {{weixiushijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showweixiushijian}}" bind:dateHandler="weixiushijianTap"></com-date>
+<view class="item-box"    bindtap="uploadtupian">
+    <view   class="item-label">图片</view>
+    <image  src="{{tupianPath?tupianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+<view class="item-box">
+    <view class="item-label" >姓名</view>
+    <picker   class="down-item-picker"     bindchange="xingmingChange" value="{{xingmingIndex}}"  range="{{xingmingList}}">
+                <view class="down-item-picker-text">
+                    {{xingmingIndex||xingmingIndex==0?xingmingList[xingmingIndex]:"请选择姓名"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <!-- 随 -->
+
+        <view class="item-label">账号</view>
+        <input  class="item-input" type="text"   placeholder="账号" model:value="{{zhanghao}}" />
+    </view>
+    <view class="item-box">
+        <!-- 随 -->
+
+        <view class="item-label">住址</view>
+        <input  class="item-input" type="text"   placeholder="住址" model:value="{{zhuzhi}}" />
+    </view>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

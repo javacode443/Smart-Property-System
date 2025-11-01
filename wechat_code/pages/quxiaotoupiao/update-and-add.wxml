@@ -1,0 +1,104 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">投票标题</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.toupiaobiaoti==true}}"  placeholder="投票标题" model:value="{{toupiaobiaoti}}" />
+    </view>
+
+    <com-edit></com-edit>
+    <view class="item-box"  >
+        <view class="item-label">开始时间</view>
+        <view class="down-item-picker"  bindtap="onkaishishijianTap">
+            <view class="down-item-picker-text">         {{kaishishijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showkaishishijian}}" bind:dateHandler="kaishishijianTap"></com-date>
+    <view class="item-box"  >
+        <view class="item-label">结束时间</view>
+        <view class="down-item-picker"  bindtap="onjieshushijianTap">
+            <view class="down-item-picker-text">         {{jieshushijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showjieshushijian}}" bind:dateHandler="jieshushijianTap"></com-date>
+    <view class="item-box">
+        <view class="item-label">账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.zhanghao==true}}"  placeholder="账号" model:value="{{zhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.xingming==true}}"  placeholder="姓名" model:value="{{xingming}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">手机</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shouji==true}}"  placeholder="手机" model:value="{{shouji}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">投票数</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.toupiaoshu==true}}"  placeholder="投票数" model:value="{{toupiaoshu}}" />
+    </view>
+
+    <view class="item-box"  >
+        <view class="item-label">取消投票时间</view>
+        <view class="down-item-picker"  bindtap="onquxiaotoupiaoshijianTap">
+            <view class="down-item-picker-text">         {{quxiaotoupiaoshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showquxiaotoupiaoshijian}}" bind:dateHandler="quxiaotoupiaoshijianTap"></com-date>
+<view class="item-box"    bindtap="uploadtupian">
+    <view   class="item-label">图片</view>
+    <image  src="{{tupianPath?tupianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

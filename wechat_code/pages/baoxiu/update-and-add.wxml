@@ -1,0 +1,106 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">报修标题</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.baoxiubiaoti==true}}"  placeholder="报修标题" model:value="{{baoxiubiaoti}}" />
+    </view>
+
+    <com-edit></com-edit>
+<view class="item-box">
+    <view class="item-label" >报修状态</view>
+    <picker   class="down-item-picker"     bindchange="baoxiuzhuangtaiChange" value="{{baoxiuzhuangtaiIndex}}"  range="{{baoxiuzhuangtaiList}}">
+                <view class="down-item-picker-text">
+                    {{baoxiuzhuangtaiIndex||baoxiuzhuangtaiIndex==0?baoxiuzhuangtaiList[baoxiuzhuangtaiIndex]:"请选择报修状态"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box">
+    <view class="item-label" >优先级</view>
+    <picker   class="down-item-picker"     bindchange="youxianjiChange" value="{{youxianjiIndex}}"  range="{{youxianjiList}}">
+                <view class="down-item-picker-text">
+                    {{youxianjiIndex||youxianjiIndex==0?youxianjiList[youxianjiIndex]:"请选择优先级"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box"  >
+        <view class="item-label">报修时间</view>
+        <view class="down-item-picker"  bindtap="onbaoxiushijianTap">
+            <view class="down-item-picker-text">         {{baoxiushijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showbaoxiushijian}}" bind:dateHandler="baoxiushijianTap"></com-date>
+<view class="item-box"    bindtap="uploadtupian">
+    <view   class="item-label">图片</view>
+    <image  src="{{tupianPath?tupianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+    <view class="item-box">
+        <view class="item-label">账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.zhanghao==true}}"  placeholder="账号" model:value="{{zhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.xingming==true}}"  placeholder="姓名" model:value="{{xingming}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">手机</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shouji==true}}"  placeholder="手机" model:value="{{shouji}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">住址</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.zhuzhi==true}}"  placeholder="住址" model:value="{{zhuzhi}}" />
+    </view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

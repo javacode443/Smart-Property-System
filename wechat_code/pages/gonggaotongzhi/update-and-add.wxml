@@ -1,0 +1,48 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">公告标题</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.gonggaobiaoti==true}}"  placeholder="公告标题" model:value="{{gonggaobiaoti}}" />
+    </view>
+
+    <com-edit></com-edit>
+<view class="item-box"    bindtap="uploadgonggaotupian">
+    <view   class="item-label">公告图片</view>
+    <image  src="{{gonggaotupianPath?gonggaotupianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+    <view class="item-box"  >
+        <view class="item-label">发布时间</view>
+        <view class="down-item-picker"  bindtap="onfabushijianTap">
+            <view class="down-item-picker-text">         {{fabushijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showfabushijian}}" bind:dateHandler="fabushijianTap"></com-date>
+<view class="item-box"  >
+    <view class="item-label">公告简介</view>
+
+    <textarea model:value="{{gonggaojianjie}}" placeholder="公告简介"     data-info="{{gonggaojianjie}}" maxlength="300" id="gonggaojianjie"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

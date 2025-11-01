@@ -1,0 +1,129 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+
+
+
+
+
+
+
+
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#6484ff30'   indicator-active-color="#ffffff"   autoplay="{{true}}"  circular="{{true}}">
+<swiper-item class="swiper-item"  wx:for="{{picture}}"   wx:key="{{index}}">
+    <image src="{{baseURL+item}}" mode="aspectFit"   class="swiper-img"></image>
+    <view   wx:if="$conf.menu.flag"  class="swiper-title">{{item.title}}</view>
+</swiper-item>
+</swiper>
+
+
+<view class="detail-box">
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">活动标题：</view>
+<view class="detail-item-text">{{detailList.huodongbiaoti}}</view>
+</view>
+    <!-- ${column.loginUser}, huodongshijian,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">活动时间：</view>
+<view class="detail-item-text">{{detailList.huodongshijian}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">活动地点：</view>
+<view class="detail-item-text">{{detailList.huodongdidian}}</view>
+</view>
+    <!-- ${column.loginUser}, renshu,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">人数：</view>
+<view class="detail-item-text">{{detailList.renshu}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, jubanzhe,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">举办者：</view>
+<view class="detail-item-text">{{detailList.jubanzhe}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, zhanghao,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">账号：</view>
+<view class="detail-item-text">{{detailList.zhanghao}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, xingming,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">姓名：</view>
+<view class="detail-item-text">{{detailList.xingming}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shouji,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">手机：</view>
+<view class="detail-item-text">{{detailList.shouji}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">报名时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+    <!-- ${column.loginUser}, qiandaozhuangtai,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">签到状态：</view>
+<view class="detail-item-text">{{detailList.qiandaozhuangtai}}</view>
+</view>
+
+
+<view class="detail-detail-img-box">
+<view class="detail-item-label">图片：</view>
+<image class="detail-detail-img-img" wx:if="{{detailList.tupian}}"  src="{{baseURL+picture[0]}}"></image>
+</view>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+<button  class="common-btn"  wx:if="{{qiandaoxinxiShow}}"
+     data-info="qiandaoxinxi,'','qiandaozhuangtai','你已签到',qiandaozhuangtaiCrossSelect[0]" bind:tap="onAcrossTap" >
+签到
+</button>
+    <button  class="common-btn"  wx:if="{{!qiandaoxinxiShow}}"
+             data-info="qiandaoxinxi,'','qiandaozhuangtai','你已签到',qiandaozhuangtaiCrossSelect[0]" bind:tap="onAcrossTap" >
+        签到
+    </button>
+
+
+    
+
+
+</view>
+
+</view>
+</view>

@@ -1,0 +1,107 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+
+
+
+
+
+
+
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#6484ff30'   indicator-active-color="#ffffff"   autoplay="{{true}}"  circular="{{true}}">
+<swiper-item class="swiper-item"  wx:for="{{picture}}"   wx:key="{{index}}">
+    <image src="{{baseURL+item}}" mode="aspectFit"   class="swiper-img"></image>
+    <view   wx:if="$conf.menu.flag"  class="swiper-title">{{item.title}}</view>
+</swiper-item>
+</swiper>
+<view class="detail-box">
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">投票标题：</view>
+<view class="detail-item-text">{{detailList.toupiaobiaoti}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">开始时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">结束时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+    <!-- ${column.loginUser}, zhanghao,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">账号：</view>
+<view class="detail-item-text">{{detailList.zhanghao}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, xingming,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">姓名：</view>
+<view class="detail-item-text">{{detailList.xingming}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shouji,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">手机：</view>
+<view class="detail-item-text">{{detailList.shouji}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, toupiaoshu,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">投票数：</view>
+<view class="detail-item-text">{{detailList.toupiaoshu}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">取消投票时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+<view class="detail-detail-img-box">
+<view class="detail-item-label">图片：</view>
+<image class="detail-detail-img-img" wx:if="{{detailList.tupian}}"  src="{{baseURL+picture[0]}}"></image>
+</view>
+
+
+
+
+
+
+
+<view class="textarea-box">
+<view class="textarea-label">投票描述</view>
+<view class="textarea-text">
+    <rich-text nodes="{{detailList.toupiaomiaoshu}}"></rich-text>
+</view>
+</view>
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+
+
+    
+
+
+</view>
+
+</view>
+</view>

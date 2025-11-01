@@ -1,0 +1,104 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">活动标题</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.huodongbiaoti==true}}"  placeholder="活动标题" model:value="{{huodongbiaoti}}" />
+    </view>
+
+    <com-edit></com-edit>
+    <view class="item-box"  >
+        <view class="item-label">活动时间</view>
+        <view class="down-item-picker"  bindtap="onhuodongshijianTap">
+            <view class="down-item-picker-text">         {{huodongshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showhuodongshijian}}" bind:dateHandler="huodongshijianTap"></com-date>
+    <view class="item-box">
+        <view class="item-label">活动地点</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.huodongdidian==true}}"  placeholder="活动地点" model:value="{{huodongdidian}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">人数</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.renshu==true}}"  placeholder="人数" model:value="{{renshu}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">举办者</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jubanzhe==true}}"  placeholder="举办者" model:value="{{jubanzhe}}" />
+    </view>
+
+    <view class="item-box"  >
+        <view class="item-label">报名开始时间</view>
+        <view class="down-item-picker"  bindtap="onbaomingkaishishijianTap">
+            <view class="down-item-picker-text">         {{baomingkaishishijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showbaomingkaishishijian}}" bind:dateHandler="baomingkaishishijianTap"></com-date>
+    <view class="item-box"  >
+        <view class="item-label">报名结束时间</view>
+        <view class="down-item-picker"  bindtap="onbaomingjieshushijianTap">
+            <view class="down-item-picker-text">         {{baomingjieshushijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showbaomingjieshushijian}}" bind:dateHandler="baomingjieshushijianTap"></com-date>
+    <view class="item-box">
+        <view class="item-label">取消规则</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.quxiaoguize==true}}"  placeholder="取消规则" model:value="{{quxiaoguize}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploadtupian">
+    <view   class="item-label">图片</view>
+    <image  src="{{tupianPath?tupianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

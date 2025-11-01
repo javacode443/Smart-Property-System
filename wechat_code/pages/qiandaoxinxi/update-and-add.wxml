@@ -1,0 +1,113 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">活动标题</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.huodongbiaoti==true}}"  placeholder="活动标题" model:value="{{huodongbiaoti}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">活动时间</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.huodongshijian==true}}"  placeholder="活动时间" model:value="{{huodongshijian}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">活动地点</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.huodongdidian==true}}"  placeholder="活动地点" model:value="{{huodongdidian}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">举办者</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jubanzhe==true}}"  placeholder="举办者" model:value="{{jubanzhe}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.zhanghao==true}}"  placeholder="账号" model:value="{{zhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.xingming==true}}"  placeholder="姓名" model:value="{{xingming}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">手机</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shouji==true}}"  placeholder="手机" model:value="{{shouji}}" />
+    </view>
+
+    <view class="item-box"  >
+        <view class="item-label">签到时间</view>
+        <view class="down-item-picker"  bindtap="onqiandaoshijianTap">
+            <view class="down-item-picker-text">         {{qiandaoshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showqiandaoshijian}}" bind:dateHandler="qiandaoshijianTap"></com-date>
+<view class="item-box"    bindtap="uploadtupian">
+    <view   class="item-label">图片</view>
+    <image  src="{{tupianPath?tupianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>
